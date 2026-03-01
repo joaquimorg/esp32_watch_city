@@ -1,0 +1,770 @@
+{
+  "cityTiles_000.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_001.png": {
+    "nw": "pavement",
+    "ne": "water",
+    "sw": "water",
+    "se": "pavement"
+  },
+  "cityTiles_002.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_003.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_004.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_005.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_006.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_007.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_008.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_009.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_010.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_011.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_012.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_013.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_014.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_015.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_016.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_017.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_018.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "unknown"
+  },
+  "cityTiles_019.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "dirt",
+    "se": "dirt"
+  },
+  "cityTiles_020.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_021.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_022.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_023.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_024.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_025.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "dirt",
+    "se": "dirt"
+  },
+  "cityTiles_026.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_027.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_028.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_029.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_030.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_031.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_032.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "dirt",
+    "se": "dirt"
+  },
+  "cityTiles_033.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_034.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "dirt",
+    "se": "dirt"
+  },
+  "cityTiles_035.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_036.png": {
+    "nw": "grass",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_037.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_038.png": {
+    "nw": "pavement",
+    "ne": "water",
+    "sw": "water",
+    "se": "pavement"
+  },
+  "cityTiles_039.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "dirt",
+    "se": "dirt"
+  },
+  "cityTiles_040.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_041.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "dirt",
+    "se": "dirt"
+  },
+  "cityTiles_042.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_043.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_044.png": {
+    "nw": "pavement",
+    "ne": "grass",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_045.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "water",
+    "se": "pavement"
+  },
+  "cityTiles_046.png": {
+    "nw": "water",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "water"
+  },
+  "cityTiles_047.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_048.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_049.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_050.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_051.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_052.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "water"
+  },
+  "cityTiles_053.png": {
+    "nw": "water",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_054.png": {
+    "nw": "pavement",
+    "ne": "grass",
+    "sw": "grass",
+    "se": "pavement"
+  },
+  "cityTiles_055.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_056.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_057.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_058.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_059.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_060.png": {
+    "nw": "pavement",
+    "ne": "water",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_061.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "grass",
+    "se": "pavement"
+  },
+  "cityTiles_062.png": {
+    "nw": "grass",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "grass"
+  },
+  "cityTiles_063.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_064.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_065.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_066.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_067.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_068.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "grass"
+  },
+  "cityTiles_069.png": {
+    "nw": "grass",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_070.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_071.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_072.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_073.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_074.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_075.png": {
+    "nw": "pavement",
+    "ne": "grass",
+    "sw": "grass",
+    "se": "pavement"
+  },
+  "cityTiles_076.png": {
+    "nw": "pavement",
+    "ne": "grass",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_077.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_078.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_079.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_080.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_081.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_082.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_083.png": {
+    "nw": "grass",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "grass"
+  },
+  "cityTiles_084.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_085.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_086.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_087.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_088.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_089.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_090.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "dirt",
+    "se": "dirt"
+  },
+  "cityTiles_091.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_092.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_093.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_094.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_095.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_096.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_097.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_098.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "dirt",
+    "se": "dirt"
+  },
+  "cityTiles_099.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_100.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_101.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_102.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "dirt",
+    "se": "dirt"
+  },
+  "cityTiles_103.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_104.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_105.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_106.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_107.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_108.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_109.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "dirt",
+    "se": "dirt"
+  },
+  "cityTiles_110.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_111.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_112.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_113.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_114.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_115.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_116.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_117.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_118.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_119.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_120.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_121.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_122.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "road"
+  },
+  "cityTiles_123.png": {
+    "nw": "pavement",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_124.png": {
+    "nw": "pavement",
+    "ne": "road",
+    "sw": "pavement",
+    "se": "road"
+  },
+  "cityTiles_125.png": {
+    "nw": "road",
+    "ne": "pavement",
+    "sw": "road",
+    "se": "pavement"
+  },
+  "cityTiles_126.png": {
+    "nw": "road",
+    "ne": "road",
+    "sw": "pavement",
+    "se": "pavement"
+  },
+  "cityTiles_127.png": {
+    "nw": "water",
+    "ne": "pavement",
+    "sw": "pavement",
+    "se": "water"
+  }
+}

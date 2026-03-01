@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City Map Editor Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Load the tiles data completely separated from JS logic -->
+  <script src="data.js"></script>
+  <style>
+    :root {
+      --bg: #121212;
+      --bg-panel: #1e1e1e;
+      --bg-canvas: #2d2d2d;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --success-hover: #059669;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #374151;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    /* Canvas Area */
+    .canvas-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-panel);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #canvas-container {
+      position: relative;
+      width: 700px;
+      height: 600px;
+      background: radial-gradient(circle, #444 0%, #222 100%);
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+      border: 1px solid #000;
+      border-radius: 8px;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      cursor: crosshair;
+    }
+
+    /* Right Panel */
+    .panel {
+      background: var(--bg-panel);
+      padding: 20px;
+      border-radius: 12px;
+      width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      overflow-y: auto;
+      overflow-x: hidden;
+      box-sizing: border-box;
+    }
+
+    .panel::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .panel::-webkit-scrollbar-thumb {
+      background: #555;
+      border-radius: 4px;
+    }
+
+    .panel::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    h2,
+    h3 {
+      margin: 0;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h3 {
+      font-size: 14px;
+      margin-top: 5px;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-success {
+      background: var(--success);
+    }
+
+    .btn-success:hover {
+      background: var(--success-hover);
+    }
+
+    /* Tools Grid */
+    .tool-category {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 10px;
+      margin-bottom: -5px;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+      gap: 8px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 5px;
+      padding-bottom: 5px;
+      flex-shrink: 0;
+    }
+
+    .tool-grid::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .tool-grid::-webkit-scrollbar-thumb {
+      background: #555;
+      border-radius: 4px;
+    }
+
+    .tool {
+      height: 65px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .tool:hover {
+      border-color: #777;
+      transform: scale(1.08);
+      z-index: 10;
+      background: #333;
+    }
+
+    .tool.active {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.1);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+    }
+
+    .tool img {
+      max-width: 90%;
+      max-height: 80%;
+      object-fit: contain;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    /* Car Path Special Button */
+    #tool-path {
+      flex: 1;
+      height: 40px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 2px dashed #475569;
+      color: #fff;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    #tool-path:hover {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, #1e293b, #1e293b);
+    }
+
+    #tool-path.active {
+      border: 2px solid var(--accent);
+      border-style: solid;
+      background: rgba(59, 130, 246, 0.2);
+    }
+
+    #btn-sim {
+      flex: 1;
+      height: 40px;
+      background: #eab308;
+      color: #000;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+
+    #btn-sim:hover {
+      background: #ca8a04;
+    }
+
+    #btn-sim.active {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    /* Paths List UI */
+    #path-list-container {
+      background: var(--bg);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      max-height: 250px;
+      min-height: 180px;
+      flex-shrink: 0;
+    }
+
+    .path-header {
+      display: flex;
+      background: #272727;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .path-header>div {
+      flex: 1;
+    }
+
+    .path-header .h-coord {
+      flex: 0.8;
+    }
+
+    .path-header .h-dir {
+      flex: 1.2;
+      text-align: center;
+    }
+
+    .path-header .h-actions {
+      flex: 0.8;
+      text-align: right;
+    }
+
+    #path-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    #path-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #path-list::-webkit-scrollbar-thumb {
+      background: #555;
+      border-radius: 4px;
+    }
+
+    .path-item {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+
+    .path-item:hover,
+    .path-item.hovered {
+      background: #2a2a2a;
+    }
+
+    .path-item:last-child {
+      border-bottom: none;
+    }
+
+    .path-col {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .path-coord {
+      flex: 0.8;
+      font-family: monospace;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .path-dir {
+      flex: 1.2;
+      justify-content: center;
+    }
+
+    .path-actions {
+      flex: 0.8;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .dir-badge {
+      background: #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #93c5fd;
+      border: 1px solid #475569;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-icon {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-icon:hover {
+      background: #444;
+    }
+
+    .btn-icon.delete:hover {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: white;
+    }
+
+    /* Export */
+    .export-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type=text] {
+      flex: 1;
+      padding: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: white;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    input[type=text]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="canvas-wrapper">
+    <div style="background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 20px;
+    margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); width: 700px; box-sizing: border-box;">
+      <div
+        style="color: #facc15; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">
+        Recent Tiles</div>
+      <div class="tool-grid" id="tools-container-recent"
+        style="display: flex; gap: 8px; height: 65px; padding: 0; margin: 0; min-height: unset; overflow: visible;">
+      </div>
+    </div>
+    <div id="canvas-container">
+      <canvas id="mapCanvas" width="700" height="600"></canvas>
+      <canvas id="uiCanvas" width="700" height="600" style="pointer-events: none;"></canvas>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>
+      City Tools
+      <button class="btn"
+        style="background: linear-gradient(135deg, #8b5cf6, #3b82f6); width: auto; font-size: 13px; padding: 6px 12px;"
+        onclick="newCity()">
+        📄 New City
+      </button>
+    </h2>
+
+
+
+
+    <div class="tool-category">City Blocks</div>
+    <div class="tool-grid" id="tools-container-city"></div>
+
+    <div class="tool-category">Landscape</div>
+    <div class="tool-grid" id="tools-container-land"></div>
+
+    <div class="tool-category">Buildings & Parks</div>
+    <div class="tool-grid" id="tools-container-bldg"></div>
+
+    <h3>Tools & Simulation</h3>
+    <div class="toolbar-actions">
+      <div onclick="setTool('path', null)" id="tool-path"
+        title="Edit Car Paths: Click on Map to Add • Use list to Manage">
+        <span>🚗 <b>Edit Paths</b></span>
+      </div>
+      <button id="btn-sim" onclick="toggleSimulation()">
+        ▶️ Simulate Cars
+      </button>
+    </div>
+
+    <h3>Active Car Paths (<span id="path-count">0</span>)</h3>
+    <div id="path-list-container">
+      <div class="path-header">
+        <div class="h-coord">Node</div>
+        <div class="h-dir">Target Direction</div>
+        <div class="h-actions">Actions</div>
+      </div>
+      <div id="path-list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <h3>Load & Export Project</h3>
+    <div class="export-group" style="margin-bottom: 5px;">
+      <input type="text" id="mapName" value="default" placeholder="Map Name (e.g., default)">
+      <button class="btn btn-success" style="width: auto;" onclick="exportMap()" title="Export for ESP32">📥 Export
+        .h</button>
+    </div>
+    <div class="export-group">
+      <button class="btn" style="background: #3b82f6; width: 50%;" onclick="exportJSON()"
+        title="Save project to disk">💾 Save (.json)</button>
+      <button class="btn" style="background: #eab308; width: 50%; color: #000;"
+        onclick="document.getElementById('importFile').click()" title="Load project from disk">📂 Load (.json)</button>
+      <input type="file" id="importFile" style="display: none;" accept=".json" onchange="importJSON(event)">
+    </div>
+  </div>
+
+  <script>
+    const images = {};
+    let loadedImages = 0;
+
+    // UI Containers
+    const tcRecent = document.getElementById('tools-container-recent');
+    const tcCity = document.getElementById('tools-container-city');
+    const tcBldg = document.getElementById('tools-container-bldg');
+
+    let recentTiles = [];
+    function updateRecentTilesUI() {
+      tcRecent.innerHTML = '';
+      recentTiles.forEach(id => {
+        let t = TILE_DEFS.find(def => def.id === id);
+        if (!t) return;
+        let div = document.createElement('div');
+        div.className = 'tool' + (id === currentTile && currentTool === 'brush' ? ' active' : '');
+        div.setAttribute('data-tile', t.id);
+        div.title = t.name;
+        div.onclick = () => setTool('brush', t.id);
+        div.innerHTML = `<img src="${t.src}" loading="lazy">`;
+        tcRecent.appendChild(div);
+      });
+    }
+
+    TILE_DEFS.forEach(t => {
+      // Create image object for canvas from relative paths!
+      let img = new Image();
+      img.onload = () => {
+        loadedImages++;
+        if (loadedImages === TILE_DEFS.length) drawMap();
+      };
+      img.src = t.src;
+      images[t.id] = img;
+
+      // UI Button
+      let div = document.createElement('div');
+      div.className = 'tool' + (t.id === 0 ? ' active' : '');
+      div.setAttribute('data-tile', t.id);
+      div.title = t.name;
+      div.onclick = () => setTool('brush', t.id);
+      div.innerHTML = `<img src="${t.src}" loading="lazy">`;
+
+      // Sort into categories based on name
+      if (t.name.startsWith('City')) tcCity.appendChild(div);
+      else if (t.name.startsWith('Land')) document.getElementById('tools-container-land').appendChild(div);
+      else tcBldg.appendChild(div);
+    });
+
+    // Vehicle Preloading
+    const vehicleImages = {};
+    if (typeof VEHICLE_DEFS !== 'undefined') {
+      VEHICLE_DEFS.forEach((v, i) => {
+        vehicleImages[i] = {};
+        // Mapping directions: 0 = SE, 1 = SW, 2 = NW, 3 = NE
+        const suffixes = ['_SE.png', '_SW.png', '_NW.png', '_NE.png'];
+
+        suffixes.forEach((suffix, dirNum) => {
+          let vImg = new Image();
+          vImg.src = v.base + suffix;
+          vImg.onload = () => { /* lazily loaded */ };
+          vehicleImages[i][dirNum] = vImg;
+        });
+      });
+    }
+
+    const mapCanvas = document.getElementById('mapCanvas');
+    const ctx = mapCanvas.getContext('2d');
+    const uiCanvas = document.getElementById('uiCanvas');
+    const uiCtx = uiCanvas.getContext('2d');
+
+    let gridW = 10;
+    let gridH = 10;
+    let grid = Array(10).fill().map(() => Array(10).fill(0));
+    let paths = [];
+
+    // Simulation
+    let cars = [];
+    let isSimulating = false;
+
+    // Math & Logic Grid Variables
+    const TILE_W_HALF = 33;
+    const TILE_H_HALF = 16.5;
+    const OFFSET_X = 350; // Canvas Center X
+    const OFFSET_Y = 100; // Top Y start
+
+    let currentTool = 'brush';
+    let currentTile = 0;
+
+    function setTool(tool, tile) {
+      currentTool = tool;
+      currentTile = tile;
+      document.querySelectorAll('.tool').forEach(el => el.classList.remove('active'));
+
+      if (tool === 'brush') {
+        document.querySelectorAll(`.tool[data-tile="${tile}"]`).forEach(el => el.classList.add('active'));
+
+        let rIdx = recentTiles.indexOf(tile);
+        if (rIdx !== -1) {
+          recentTiles.splice(rIdx, 1);
+        }
+        recentTiles.unshift(tile);
+        if (recentTiles.length > 6) {
+          recentTiles.pop();
+        }
+        updateRecentTilesUI();
+      } else if (tool === 'path') {
+        document.getElementById('tool-path').classList.add('active');
+      }
+    }
+
+    // XYZ translation helpers
+    function getGridCenterXYZ(tx, ty) {
+      let cx = OFFSET_X + (tx - ty) * TILE_W_HALF;
+      let cy = OFFSET_Y + (tx + ty) * TILE_H_HALF;
+      return { cx, cy };
+    }
+
+    function getDrawPos(cx, cy, imgW, imgH) {
+      let southVertexY = cy + 49;
+      return { x: cx - imgW / 2, y: southVertexY - imgH };
+    }
+
+    let hoverGrid = { tx: -1, ty: -1 };
+    let hoverPathList = -1; // path index hovering on UI
+
+    function toggleSimulation() {
+      isSimulating = !isSimulating;
+      const btn = document.getElementById('btn-sim');
+      if (isSimulating) {
+        btn.innerHTML = '⏹️ Stop Cars';
+        btn.classList.add('active');
+        cars = [];
+        let startNodes = paths.filter(p => p.type === 1);
+        let candidates = startNodes.length > 0 ? startNodes : paths;
+
+        let covered = new Set();
+        candidates.forEach(startNode => {
+          let startKey = startNode.tx + ',' + startNode.ty;
+          if (covered.has(startKey)) return;
+
+          // Trace the physical path route forward until out-of-bounds, END node, or loop
+          let trace = [];
+          let currTx = startNode.tx;
+          let currTy = startNode.ty;
+          let currDir = startNode.dir;
+
+          for (let step = 0; step < 100; step++) {
+            trace.push({ tx: currTx, ty: currTy, dir: currDir });
+            covered.add(currTx + ',' + currTy);
+
+            let dx = 0, dy = 0;
+            if (currDir === 0) { dx = 1; dy = 0; }
+            if (currDir === 1) { dx = 0; dy = 1; }
+            if (currDir === 2) { dx = -1; dy = 0; }
+            if (currDir === 3) { dx = 0; dy = -1; }
+
+            let nextTx = currTx + dx;
+            let nextTy = currTy + dy;
+
+            if (nextTx < 0 || nextTx > 9 || nextTy < 0 || nextTy > 9) break; // Edge
+
+            if (trace.find(t => t.tx === nextTx && t.ty === nextTy)) {
+              trace.push({ tx: nextTx, ty: nextTy, dir: currDir });
+              break;
+            }
+
+            let node = paths.find(p => p.tx === nextTx && p.ty === nextTy);
+            currTx = nextTx;
+            currTy = nextTy;
+            if (node) {
+              currDir = node.dir;
+              if (node.type === 2) { // Stop at END node
+                trace.push({ tx: currTx, ty: currTy, dir: currDir });
+                break;
+              }
+            }
+          }
+
+          if (trace.length >= 2) {
+            cars.push({
+              trace: trace,
+              idx: 0,
+              forward: true,
+              progress: 0, // Start always precisely at the beginning of its track
+              speed: 0.0008 + Math.random() * 0.0018, // Dedicated speed per path
+              vIdx: typeof VEHICLE_DEFS !== 'undefined' ? Math.floor(Math.random() * VEHICLE_DEFS.length) : 0,
+              color: ['#fef08a', '#fda4af', '#93c5fd', '#86efac', '#d8b4fe'][Math.floor(Math.random() * 5)]
+            });
+          }
+        });
+      } else {
+        btn.innerHTML = '▶️ Simulate Cars';
+        btn.classList.remove('active');
+        cars = [];
+      }
+      drawMap();
+    }
+
+    function updateSimulation(dt) {
+      if (!isSimulating) return;
+      cars.forEach(car => {
+        car.progress += car.speed * dt;
+        while (car.progress >= 1) {
+          car.progress -= 1;
+
+          if (car.forward) {
+            car.idx++;
+            if (car.idx >= car.trace.length - 1) {
+              car.idx = car.trace.length - 1;
+              car.forward = false; // U-Turn
+            }
+          } else {
+            car.idx--;
+            if (car.idx <= 0) {
+              car.idx = 0;
+              car.forward = true; // U-Turn
+            }
+          }
+        }
+      });
+    }
+
+    function drawMap() {
+      ctx.clearRect(0, 0, mapCanvas.width, mapCanvas.height);
+
+      // Painter's algorithm
+      for (let sum = 0; sum < gridW + gridH; sum++) {
+        for (let tx = 0; tx < gridW; tx++) {
+          let ty = sum - tx;
+          if (ty >= 0 && ty < gridH) {
+            let typeId = grid[tx][ty];
+            let img = images[typeId];
+            if (img && img.complete) {
+              let srcW = img.width / 2;
+              let srcH = img.height / 2;
+              let { cx, cy } = getGridCenterXYZ(tx, ty);
+              let pos = getDrawPos(cx, cy, srcW, srcH);
+              // Draw scaled down
+              ctx.drawImage(img, pos.x, pos.y, srcW, srcH);
+            }
+          }
+        }
+      }
+
+      uiCtx.clearRect(0, 0, uiCanvas.width, uiCanvas.height);
+
+      // Hovering grid cell highlighting
+      if (hoverGrid.tx >= 0 && hoverGrid.tx < gridW && hoverGrid.ty >= 0 && hoverGrid.ty < gridH) {
+        let { cx, cy } = getGridCenterXYZ(hoverGrid.tx, hoverGrid.ty);
+        let topFaceCy = cy + 16;
+
+        uiCtx.beginPath();
+        uiCtx.moveTo(cx, topFaceCy - TILE_H_HALF);
+        uiCtx.lineTo(cx + TILE_W_HALF, topFaceCy);
+        uiCtx.lineTo(cx, topFaceCy + TILE_H_HALF);
+        uiCtx.lineTo(cx - TILE_W_HALF, topFaceCy);
+        uiCtx.closePath();
+
+        uiCtx.strokeStyle = 'rgba(59, 130, 246, 0.9)';
+        uiCtx.lineWidth = 2;
+        uiCtx.stroke();
+        uiCtx.fillStyle = 'rgba(59, 130, 246, 0.2)';
+        uiCtx.fill();
+      }
+
+      // Draw active vehicle paths
+      paths.forEach((p, i) => {
+        let { cx, cy } = getGridCenterXYZ(p.tx, p.ty);
+        let screenX = cx;
+        let screenY = cy + 16;
+
+        let dx = 0, dy = 0;
+        if (p.dir === 0) { dx = 1; dy = 0; } // SE
+        if (p.dir === 1) { dx = 0; dy = 1; } // SW
+        if (p.dir === 2) { dx = -1; dy = 0; } // NW
+        if (p.dir === 3) { dx = 0; dy = -1; } // NE
+
+        let nextCx = OFFSET_X + ((p.tx + dx) - (p.ty + dy)) * TILE_W_HALF;
+        let nextCy = OFFSET_Y + ((p.tx + dx) + (p.ty + dy)) * TILE_H_HALF;
+        let nextX = nextCx;
+        let nextY = nextCy + 16;
+
+        const isHovered = hoverPathList === i;
+        let color = isHovered ? '#facc15' : '#ef4444'; // Yellow if selected, Red normally
+        if (p.type === 1) color = '#10b981'; // START (Green)
+        if (p.type === 2) color = '#a855f7'; // END (Purple)
+
+        const glow = isHovered ? 15 : 0;
+
+        if (isHovered) {
+          uiCtx.shadowColor = '#facc15';
+          uiCtx.shadowBlur = glow;
+        }
+
+        // Arrow Line
+        uiCtx.beginPath();
+        uiCtx.moveTo(screenX, screenY);
+        uiCtx.lineTo(screenX + (nextX - screenX) * 0.6, screenY + (nextY - screenY) * 0.6);
+        uiCtx.strokeStyle = color;
+        uiCtx.lineWidth = isHovered ? 4 : 3;
+        uiCtx.stroke();
+
+        // Arrow Tip
+        uiCtx.beginPath();
+        uiCtx.arc(screenX + (nextX - screenX) * 0.6, screenY + (nextY - screenY) * 0.6, isHovered ? 6 : 4, 0, Math.PI * 2);
+        uiCtx.fillStyle = color;
+        uiCtx.fill();
+        uiCtx.strokeStyle = '#fff';
+        uiCtx.lineWidth = 1;
+        uiCtx.stroke();
+
+        uiCtx.shadowBlur = 0; // reset
+
+        // Draw Node number text on hover
+        if (isHovered) {
+          uiCtx.font = "bold 14px Inter";
+          uiCtx.fillStyle = '#111';
+          uiCtx.fillText(`[${p.tx},${p.ty}]`, screenX - 18, screenY - 14);
+          uiCtx.fillStyle = '#facc15';
+          uiCtx.fillText(`[${p.tx},${p.ty}]`, screenX - 19, screenY - 15);
+        }
+      });
+
+      // Draw Simulating Cars
+      cars.forEach(car => {
+        if (car.trace.length < 2) return;
+
+        let p1, p2;
+        if (car.forward) {
+          p1 = car.trace[car.idx];
+          p2 = car.trace[car.idx + 1];
+        } else {
+          p1 = car.trace[car.idx];
+          p2 = car.trace[car.idx - 1];
+        }
+
+        let smoothTx = p1.tx + (p2.tx - p1.tx) * car.progress;
+        let smoothTy = p1.ty + (p2.ty - p1.ty) * car.progress;
+        let { cx, cy } = getGridCenterXYZ(smoothTx, smoothTy);
+
+        let screenX = cx;
+        let screenY = cy;
+
+        // Determine exact direction based on dx, dy
+        let dx = p2.tx - p1.tx;
+        let dy = p2.ty - p1.ty;
+        let vDir = 0; // default SE
+        if (dx > 0 && dy === 0) vDir = 0; // SE
+        if (dx === 0 && dy > 0) vDir = 1; // SW
+        if (dx < 0 && dy === 0) vDir = 2; // NW
+        if (dx === 0 && dy < 0) vDir = 3; // NE
+
+        let vImg = vehicleImages[car.vIdx] && vehicleImages[car.vIdx][vDir];
+
+        if (vImg && vImg.complete) {
+          // Adjust draw scale and offsets for vehicles (usually they are big)
+          let w = vImg.width / 2;
+          let h = vImg.height / 2;
+          let drawX = screenX - w / 2;
+          let drawY = screenY - h + 16;
+          uiCtx.drawImage(vImg, drawX, drawY, w, h);
+        } else {
+          // Fallback colored rect if image missing
+          uiCtx.beginPath();
+          uiCtx.moveTo(screenX, screenY + 4);
+          uiCtx.lineTo(screenX + 8, screenY);
+          uiCtx.lineTo(screenX, screenY - 4);
+          uiCtx.lineTo(screenX - 8, screenY);
+          uiCtx.closePath();
+          uiCtx.fillStyle = car.color;
+          uiCtx.fill();
+          uiCtx.strokeStyle = '#222';
+          uiCtx.stroke();
+        }
+      });
+    }
+
+    let lastTime = performance.now();
+    function loop(time) {
+      if (isSimulating) {
+        let dt = time - lastTime;
+        if (dt > 100) dt = 16;
+        updateSimulation(dt);
+        drawMap();
+      }
+      lastTime = time;
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    // Initial backup draw calls
+    setTimeout(drawMap, 500);
+    setTimeout(drawMap, 1500);
+
+    function screenToGrid(sx, sy) {
+      let dx = (sx - OFFSET_X) / TILE_W_HALF;
+      let dy = (sy - OFFSET_Y - 16) / TILE_H_HALF;
+      let tx = (dy + dx) / 2;
+      let ty = (dy - dx) / 2;
+      return { tx: Math.floor(tx + 0.5), ty: Math.floor(ty + 0.5) };
+    }
+
+    mapCanvas.addEventListener('mousedown', (e) => {
+      let rect = mapCanvas.getBoundingClientRect();
+      let x = e.clientX - rect.left;
+      let y = e.clientY - rect.top;
+
+      let g = screenToGrid(x, y);
+      if (g.tx >= 0 && g.tx < gridW && g.ty >= 0 && g.ty < gridH) {
+        if (currentTool === 'brush') {
+          grid[g.tx][g.ty] = currentTile;
+          drawMap();
+        } else if (currentTool === 'path') {
+          let existingIndex = paths.findIndex(p => p.tx === g.tx && p.ty === g.ty);
+          if (existingIndex >= 0) {
+            rotatePath(existingIndex); // Click on existing to rotate
+          } else {
+            paths.push({ tx: g.tx, ty: g.ty, dir: 0, type: 0 }); // Starts SE, Type Normal
+            updatePathList();
+            drawMap();
+            // Scroll to bottom
+            const l = document.getElementById('path-list');
+            l.scrollTop = l.scrollHeight;
+          }
+        }
+      }
+    });
+
+    mapCanvas.addEventListener('mousemove', (e) => {
+      let rect = mapCanvas.getBoundingClientRect();
+      let x = e.clientX - rect.left;
+      let y = e.clientY - rect.top;
+      let g = screenToGrid(x, y);
+
+      let needsRedraw = false;
+      if (hoverGrid.tx !== g.tx || hoverGrid.ty !== g.ty) {
+        hoverGrid = g;
+        needsRedraw = true;
+      }
+
+      if (e.buttons === 1 && currentTool === 'brush') {
+        if (g.tx >= 0 && g.tx < gridW && g.ty >= 0 && g.ty < gridH) {
+          if (grid[g.tx][g.ty] !== currentTile) {
+            grid[g.tx][g.ty] = currentTile;
+            needsRedraw = true;
+          }
+        }
+      }
+      if (needsRedraw) drawMap();
+    });
+
+    mapCanvas.addEventListener('mouseout', () => {
+      hoverGrid = { tx: -1, ty: -1 };
+      drawMap();
+    });
+
+    // Custom Paths Table Actions
+    window.rotatePath = function (index) {
+      paths[index].dir = (paths[index].dir + 1) % 4;
+      updatePathList();
+      drawMap();
+    }
+
+    window.removePath = function (index) {
+      paths.splice(index, 1);
+      hoverPathList = -1;
+      updatePathList();
+      drawMap();
+    }
+
+    window.togglePathType = function (index) {
+      paths[index].type = ((paths[index].type || 0) + 1) % 3; // 0: Normal, 1: Start, 2: End
+      updatePathList();
+      drawMap();
+    }
+
+    function setHoverPath(index) {
+      hoverPathList = index;
+      drawMap();
+    }
+
+    function updatePathList() {
+      const list = document.getElementById('path-list');
+      document.getElementById('path-count').textContent = paths.length;
+      list.innerHTML = '';
+
+      if (paths.length === 0) {
+        list.innerHTML = '<div style="padding: 20px; color: #888; text-align: center; font-size: 13px;">No active vehicle paths deployed. Click on the map to add nodes.</div>';
+        return;
+      }
+
+      const dirMap = [
+        { name: "SE", icon: "↘" },
+        { name: "SW", icon: "↙" },
+        { name: "NW", icon: "↖" },
+        { name: "NE", icon: "↗" }
+      ];
+
+      paths.forEach((p, i) => {
+        let div = document.createElement('div');
+        div.className = 'path-item' + (hoverPathList === i ? ' hovered' : '');
+        div.onmouseenter = () => { div.classList.add('hovered'); setHoverPath(i); };
+        div.onmouseleave = () => { div.classList.remove('hovered'); setHoverPath(-1); };
+
+        let badge = dirMap[p.dir];
+
+        let typeBadge = '';
+        if (p.type === 1) typeBadge = '<span style="color: #10b981; font-weight: bold; font-size: 11px;">[START]</span>';
+        if (p.type === 2) typeBadge = '<span style="color: #a855f7; font-weight: bold; font-size: 11px;">[END]</span>';
+
+        div.innerHTML = `
+        <div class="path-col path-coord">[${p.tx}, ${p.ty}] ${typeBadge}</div>
+        <div class="path-col path-dir">
+            <span class="dir-badge">${badge.name} ${badge.icon}</span>
+        </div>
+        <div class="path-col path-actions">
+            <button class="btn-icon" title="Toggle Type (Normal/Start/End)" onclick="togglePathType(${i})">🚩</button>
+            <button class="btn-icon" title="Rotate Path" onclick="rotatePath(${i})">⟳</button>
+            <button class="btn-icon delete" title="Delete Node" onclick="removePath(${i})">✕</button>
+        </div>
+      `;
+        list.appendChild(div);
+      });
+    }
+
+    function exportJSON() {
+      let name = document.getElementById('mapName').value || 'map_backup';
+      let data = {
+        grid: grid,
+        paths: paths
+      };
+      let blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name + ".json";
+      a.click();
+    }
+
+    function importJSON(event) {
+      let file = event.target.files[0];
+      if (!file) return;
+
+      let reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          let parsed = JSON.parse(e.target.result);
+          if (parsed.grid && parsed.paths) {
+            // Apply imported grid with size check
+            for (let x = 0; x < 10; x++) {
+              for (let y = 0; y < 10; y++) {
+                grid[x][y] = (parsed.grid[x] && parsed.grid[x][y] !== undefined) ? parsed.grid[x][y] : -1;
+              }
+            }
+            // Apply paths safely
+            paths = parsed.paths.map(p => ({
+              tx: p.tx || 0,
+              ty: p.ty || 0,
+              dir: p.dir || 0,
+              type: p.type || 0
+            }));
+
+            updatePathList();
+            drawMap();
+            document.getElementById('importFile').value = ''; // Reset input to allow re-importing same file
+          } else {
+            alert("Invalid city save file.");
+          }
+        } catch (err) {
+          alert("Error reading JSON: " + err);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportMap() {
+      let name = document.getElementById('mapName').value || 'default';
+      name = name.replace(/[^a-zA-Z0-9_]/g, '_').toLowerCase();
+
+      let hFile = `#ifndef MAP_${name.toUpperCase()}_H\n#define MAP_${name.toUpperCase()}_H\n\n`;
+      hFile += `#include "../map_types.h"\n\n`;
+
+      hFile += `const uint16_t ${name}_grid[10][10] PROGMEM = {\n`;
+      for (let x = 0; x < 10; x++) {
+        hFile += `  {${grid[x].join(', ')}}${x < 9 ? ',' : ''}\n`;
+      }
+      hFile += `};\n\n`;
+
+      if (paths.length > 0) {
+        hFile += `const CarPath ${name}_paths[] PROGMEM = {\n`;
+        paths.forEach((p, i) => {
+          hFile += `  { ${p.tx}.0f, ${p.ty}.0f, ${p.dir}, ${p.type || 0} }${i < paths.length - 1 ? ',' : ''}\n`;
+        });
+        hFile += `};\n`;
+      } else {
+        hFile += `const CarPath ${name}_paths[] PROGMEM = {};\n`;
+      }
+      hFile += `const int ${name}_num_paths = ${paths.length};\n\n`;
+
+      hFile += `const CityMap map_${name} = {\n`;
+      hFile += `  (const uint16_t*)${name}_grid,\n`;
+      hFile += `  ${name}_paths,\n`;
+      hFile += `  ${name}_num_paths\n`;
+      hFile += `};\n\n`;
+      hFile += `#endif\n`;
+
+      let blob = new Blob([hFile], { type: "text/plain;charset=utf-8" });
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name + ".h";
+      a.click();
+    }
+
+    function newCity() {
+      // Create blank city with Land 067 (Grass/Terrain) if available, otherwise fallback.
+      let defaultTile = TILE_DEFS.findIndex(t => t.name === "Land 067");
+      if (defaultTile === -1) defaultTile = 0; // Fallback context
+
+      for (let tx = 0; tx < 10; tx++) {
+        for (let ty = 0; ty < 10; ty++) {
+          grid[tx][ty] = defaultTile;
+        }
+      }
+
+      paths = [];
+      cars = [];
+      if (isSimulating) {
+        toggleSimulation();
+      }
+
+      updatePathList();
+      drawMap();
+    }
+
+    window.onload = () => {
+      updatePathList();
+      newCity();
+    };
+  </script>
+</body>
+
+</html>
